@@ -1,321 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Jieun Yoo</title>
-  <style>
-    body {
-      font-family: Georgia, 'Times New Roman', serif;
-      background-color: #fafafa;
-      color: #333;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 100px auto;
-      padding: 40px;
-      background-color: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-      color: #1a1a1a;
-    }
-
-    p {
-      font-size: 18px;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
-    .profile-photo {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .links {
-      margin-top: 20px;
-    }
-
-    .links a {
-      display: inline-block;
-      margin: 8px 12px 8px 0;
-      text-decoration: none;
-      color: #0056b3;
-      border: 1px solid #0056b3;
-      padding: 8px 14px;
-      border-radius: 4px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .links a:hover {
-      background-color: #0056b3;
-      color: white;
-    }
-
-    /* --- Tab Styles --- */
-    .tabs {
-      display: flex;
-      border-bottom: 2px solid #ddd;
-      margin-bottom: 20px;
-    }
-
-    .tab {
-      padding: 10px 20px;
-      cursor: pointer;
-      border: none;
-      background: none;
-      font-size: 18px;
-      border-bottom: 3px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    .tab:hover {
-      color: #0056b3;
-    }
-
-    .tab.active {
-      border-color: #0056b3;
-      color: #0056b3;
-      font-weight: bold;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* Teaching section styles */
-    h2 {
-      font-size: 26px;
-      color: #1a1a1a;
-      margin-top: 30px;
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 6px;
-    }
-
-    .teaching-photo {
-      width: 100%;
-      max-width: 500px;
-      border-radius: 6px;
-      margin: 20px 0;
-      display: block;
-    }
-
-    .teaching-list {
-      list-style-type: none;
-      padding: 0;
-    }
-
-    .teaching-list li {
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .teaching-list strong {
-      color: #333;
-    }
-
-    /* Publications list */
-    .publication-list {
-      list-style-type: none;
-      padding: 0;
-    }
-
-    .publication-list li {
-      margin-bottom: 16px;
-      font-size: 16px;
-      line-height: 1.4;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 14px;
-      color: #999;
-      margin-top: 50px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jieun Yoo, experimental physicist. Research in particle physics, applied machine learning, statistical modeling, and reliable AI.">
+<title>Jieun Yoo | Research &amp; Technical Portfolio</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #fff;
+  --ink: #182a3a;
+  --text: #354453;
+  --muted: #596a7a;
+  --blue: #235c91;
+  --line: #dce3e9;
+  --pale: #eef4f9;
+  --max: 1060px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-size: 16px; line-height: 1.7; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { color: #153c61; }
+a:focus-visible { outline: 3px solid #235c91; outline-offset: 4px; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.wrap { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
+.skip-link { position: absolute; transform: translateY(-200%); padding: .55rem 1rem; background: white; z-index: 10; }
+.skip-link:focus { transform: translateY(0); }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 66px; }
+.brand { font-size: 17px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.nav ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; list-style: none; margin: 0; padding: 0; gap: .35rem 1.25rem; }
+.nav li a { font-size: 14px; text-decoration: none; color: var(--muted); font-weight: 550; }
+.nav li a:hover { color: var(--blue); text-decoration: underline; }
+main { padding-bottom: 20px; }
+.intro { padding: 64px 0 42px; }
+.intro-grid { display: grid; grid-template-columns: minmax(0,1fr) 160px; align-items: start; gap: 40px; }
+h1, h2, h3, h4 { line-height: 1.3; color: var(--ink); margin: 0; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); letter-spacing: -.045em; font-weight: 760; margin-bottom: 10px; }
+.subtitle { font-size: clamp(1rem,2.3vw,1.25rem); color: var(--blue); font-weight: 650; margin: 0 0 22px; line-height: 1.5; }
+.intro p:not(.subtitle) { font-size: 1.05rem; max-width: 76ch; margin: 0 0 14px; }
+.portrait { width: 160px; height: 160px; position: relative; border-radius: 50%; overflow: hidden; background: var(--pale); border: 1px solid var(--line); margin: 8px 0 0 auto; display: grid; place-items: center; }
+.portrait .initials { font-size: 42px; color: #587690; font-weight: 650; letter-spacing: -.05em; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.link-list { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 24px; }
+.profile-link { border: 1px solid var(--line); color: var(--blue); background: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: .92rem; padding: 7px 15px; }
+.profile-link:hover { background: var(--pale); }
+.section { padding: 38px 0 44px; border-top: 1px solid var(--line); }
+.section h2 { font-size: 1.75rem; font-weight: 720; letter-spacing: -.025em; margin-bottom: 18px; }
+.section-intro { margin: -5px 0 24px; max-width: 78ch; }
+.expertise { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.expertise article { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.expertise h3 { font-size: 1rem; margin-bottom: 5px; }
+.expertise p { font-size: .95rem; margin: 0; color: var(--muted); }
+.research-list { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0 26px; }
+.research-list article { padding: 24px 0; }
+.research-list article+article { border-top: 1px solid var(--line); }
+.research-list h3, .project h3 { font-size: 1.27rem; margin-bottom: 10px; }
+.research-list p { margin: 0 0 8px; }
+.research-list p:last-child { margin: 0; }
+.project { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 25px 28px; max-width: 100%; }
+.meta { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
+.project p { margin: 0 0 13px; }
+.metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 20px 0; }
+.metric { padding: 14px 16px; background: var(--pale); border: 1px solid #dbe6f0; border-radius: 5px; }
+.metric span { display: block; font-size: .85rem; color: var(--muted); }
+.metric strong { display: block; color: var(--blue); font-size: clamp(1.1rem,2.5vw,1.65rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.project .methods { font-size: .9rem; color: var(--muted); padding-top: .75rem; border-top: 1px solid var(--line); margin-bottom: 0; }
+.publication-group { margin-top: 26px; }
+.publication-group h3 { font-size: 1.16rem; margin-bottom: 12px; }
+.publication-list { list-style: none; padding: 0; margin: 0; }
+.publication-list li { padding: 18px 0; border-top: 1px solid var(--line); font-size: .94rem; line-height: 1.65; overflow-wrap: anywhere; }
+.publication-list li a { font-weight: 600; }
+.publication-list strong { color: var(--ink); }
+.service-group { margin-top: 24px; }
+.service-group h3 { font-size: 1.15rem; margin-bottom: 12px; }
+.service-list { list-style: none; padding: 0; margin: 0; background: white; border: 1px solid var(--line); border-radius: 7px; padding-inline: 22px; }
+.service-list li { padding: 18px 0; }
+.service-list li+li { border-top: 1px solid var(--line); }
+.service-list h4 { font-size: 1.04rem; margin: 0 0 5px; }
+.service-list p { margin: 0; }
+.service-list .meta { margin-bottom: 6px; }
+footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media(max-width: 760px) {
+  html { scroll-padding-top: 1rem; }
+  .wrap { width: calc(100% - 36px); }
+  .site-header { position: static; }
+  .nav { flex-direction: column; align-items: flex-start; padding: 13px 0; gap: 8px; }
+  .nav ul { justify-content: flex-start; gap: 8px 16px; }
+  .intro { padding: 32px 0; }
+  .intro-grid { grid-template-columns: minmax(0,1fr) 95px; gap: 16px; }
+  .portrait { width: 95px; height: 95px; }
+  .portrait .initials { font-size: 28px; }
+  .section { padding: 28px 0; }
+  .expertise { grid-template-columns: 1fr; }
+  .project { padding: 20px; }
+  .research-list { padding: 0 18px; }
+}
+@media(max-width: 420px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .portrait { grid-row: 1; margin-left: 0; }
+  .metrics { grid-template-columns: 1fr; }
+}
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .site-header, .skip-link, .link-list { display: none; } body { background: white; font-size: 11pt; } .wrap { width: 100%; } .intro { padding-top: 0; } .section { padding: 18px 0; } .project, .publication-list li, .service-list li { break-inside: avoid; } }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Jieun Yoo</h1>
-    <img src="profile.jpg" alt="Jieun Yoo photo" class="profile-photo" />
-
-    <!-- Tabs -->
-    <div class="tabs">
-      <button class="tab" onclick="showTab('research', event)">Research</button>
-     
-<button class="tab" onclick="showTab('publications', event)">
-  Publications
-</button>
-
-      <button class="tab" onclick="showTab('service', event)">Service/Outreach</button>
-    
-
-    </div>
-
-
-    <!-- Research content -->
-
-<div id="research" class="tab-content">
-
-<p>
-  My current research focuses on Higgs boson decays to tau leptons
-  (H→ττ).
-  These studies aim to improve our understanding of the Higgs boson,
-  test the Standard Model, and search for signs of new physics.
-</p>
-
-<p>
-My previous research includes contributions to the first study of boosted Higgs boson production in association with a vector boson (VH) in the H→WW decay channel as a member of the CMS Collaboration at the Large Hadron Collider (LHC). I have also worked on machine learning and silicon detector
-  development through the Smart Pixels Collaboration, contributing
-  to the development of neural networks implemented directly on
-  detector readout chips to reduce data volumes and enable new
-  physics searches.
-    In addition, I have worked on neutrino detector research as a member
-    of the T2K and CAPTAIN collaborations. My contributions included
-    studies of the T2K Pi-Zero Detector (P0D) in Japan and neutron
-    beam measurements with the mini-CAPTAIN liquid argon time
-    projection chamber (LArTPC) at Los Alamos National Laboratory
-    (LANL).
-  </p>
-
-      <div class="links">
-        <a href="https://scholar.google.com/citations?user=SLqknaIAAAAJ&hl=en" target="_blank">Google Scholar</a>
+<a class="skip-link" href="#about">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#about">Jieun Yoo</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Technical Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#leadership">Leadership &amp; Service</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="intro" id="about" aria-labelledby="name">
+    <div class="intro-grid">
+      <div>
+        <h1 id="name">Jieun Yoo, Ph.D.</h1>
+        <p class="subtitle">Experimental Physicist · Applied Machine Learning · Statistical Modeling</p>
+        <p>I am an experimental particle physicist with experience in machine learning, statistical inference, and scientific research. My work spans Higgs boson measurements, neural networks for real-time detector applications, and the evaluation of large language models.</p>
+        <p>My interests include reliable AI, uncertainty quantification, model validation, and the application of machine learning to complex scientific and technical problems.</p>
+        <div class="link-list">
+          <a class="profile-link" href="https://scholar.google.com/citations?user=SLqknaIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="profile-link" href="https://github.com/jieunyoo"
+   target="_blank"
+   rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <span class="initials" aria-hidden="true">JY</span>
+        <img src="profile.jpg" alt="Portrait of Jieun Yoo" width="160" height="160" onerror="this.hidden=true">
       </div>
     </div>
-
-   
-
-
-<!-- Service & Outreach content -->
-<div id="service" class="tab-content">
-
-<!-- AP Physics Reader -->
-<div style="margin-bottom:20px;">
-
-  <h3 style="font-size:18px; color:#333;
-             margin-bottom:5px;">
-    AP Physics Reader, College Board
-  </h3>
-
-  <p style="font-size:14px; color:#777;
-            margin:0 0 10px 0;">
-    Summer 2026
-  </p>
-
-  <p style="font-size:16px; line-height:1.6;
-            margin:0;">
-    Evaluated student responses on Advanced Placement
-    (AP) Physics examinations using standardized scoring
-    guidelines to ensure fair and consistent assessment.
-  </p>
-
-</div>
-
-
-  <!-- CMS ML Knowledge Group -->
-  <div style="margin-bottom:30px;">
-
-    <h3 style="font-size:18px; color:#333;
-               margin-bottom:5px;">
-      Co-Convenor, CMS Machine Learning Knowledge Group
-    </h3>
-
-    <p style="font-size:14px; color:#777;
-              margin:0 0 10px 0;">
-      2024–2025
-    </p>
-
-    <p style="font-size:16px; line-height:1.6;
-              margin:0;">
-      Co-led a collaboration-wide machine learning
-      working group within the CMS Collaboration,
-      coordinating cross-institutional discussions,
-      advising analysts on machine learning methodology
-      and analysis strategy, and establishing and
-      editing the group's newsletter.
-    </p>
-
-  </div>
-
-  <!-- NY Times STEM Writing Contest -->
-  <div style="margin-bottom:30px;">
-
-    <h3 style="font-size:18px; color:#333;
-               margin-bottom:5px;">
-      Judge, New York Times Annual STEM Writing Contest
-    </h3>
-
-    <p style="font-size:14px; color:#777;
-              margin:0 0 10px 0;">
-      2021–2023
-    </p>
-
-    <p style="font-size:16px; line-height:1.6;
-              margin:0;">
-      Reviewed and evaluated student submissions
-      from across the United States, supporting
-      scientific communication and STEM engagement.
-    </p>
-
-  </div>
-
-  <!-- Regeneron ISEF -->
-  <div style="margin-bottom:20px;">
-
-    <h3 style="font-size:18px; color:#333;
-               margin-bottom:5px;">
-      Grand Awards Judge, Regeneron International
-      Science and Engineering Fair (ISEF)
-    </h3>
-
-    <p style="font-size:14px; color:#777;
-              margin:0 0 10px 0;">
-      May 2022
-    </p>
-
-    <p style="font-size:16px; line-height:1.6;
-              margin:0;">
-      Evaluated student research projects at an
-      international pre-college science and
-      engineering competition.
-    </p>
-
-  </div>
-
-</div>
-
-
-    
-
-<!-- Publications content -->
-<div id="publications" class="tab-content">
-
-  <h2>Selected Publications</h2>
-
-  <h3>Journal Publications</h3>
-
-  <ul class="publication-list">
+  </section>
+  <section class="section" aria-labelledby="expertise-heading">
+    <h2 id="expertise-heading">Technical Expertise</h2>
+    <div class="expertise">
+      <article><h3>Machine Learning &amp; AI</h3><p>Deep learning, LLM fine-tuning, reinforcement learning, real-time inference, and ML deployment.</p></article>
+      <article><h3>Statistics &amp; Model Evaluation</h3><p>Bayesian inference, uncertainty quantification, statistical modeling, experimental design, and model validation.</p></article>
+      <article><h3>Computing &amp; Infrastructure</h3><p>Python, C++, Linux, GPU computing, containerization, and high-performance computing.</p></article>
+      <article><h3>Technical Leadership</h3><p>Research coordination, interdisciplinary collaboration, technical writing, and scientific communication.</p></article>
+    </div>
+  </section>
+  <section class="section" id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading">Research</h2>
+    <div class="research-list">
+      <article>
+        <h3>Higgs Boson Physics</h3>
+        <p>My current research focuses on Higgs boson decays to tau leptons (H→ττ). These studies aim to improve our understanding of the Higgs boson, test the Standard Model, and search for signs of new physics.</p>
+        <p>My previous research includes contributions to the first study of boosted Higgs boson production in association with a vector boson (VH) in the H→WW decay channel as a member of the CMS Collaboration at the Large Hadron Collider (LHC).</p>
+      </article>
+      <article>
+        <h3>Machine Learning &amp; Intelligent Detectors</h3>
+        <p>Through the Smart Pixels Collaboration, I contributed to the development of neural networks implemented directly on detector readout chips to reduce data volumes and enable new physics searches.</p>
+        <p>My research also includes machine learning for particle flow reconstruction at CMS. These applications connect model development and validation with practical constraints in real-time inference, detector hardware, and scientific data processing.</p>
+      </article>
+      <article>
+        <h3>Neutrino &amp; Detector Physics</h3>
+        <p>I have worked on neutrino detector research as a member of the T2K and CAPTAIN collaborations. My contributions included studies of the T2K Pi-Zero Detector (P0D) in Japan and neutron beam measurements with the mini-CAPTAIN liquid argon time projection chamber (LArTPC) at Los Alamos National Laboratory (LANL).</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Selected Technical Projects</h2>
+    <article class="project">
+      <p class="meta">Independent project · December 2026</p>
+      <h3>Uncertainty Quantification in Large Language Models</h3>
+      <p>A controlled experimental study of whether reinforcement learning improves probability estimation and statistical generalization in a small language model. The study compares GRPO reward functions, conventional machine learning benchmarks, and analytical Bayesian probabilities.</p>
+      <p><strong>Key finding:</strong> Fine-tuning improved performance on the original task, but the models failed to reliably adapt to changed statistical assumptions. Conventional classifiers reproduced the analytical posterior more accurately.</p>
+      <p class="methods"><strong>Methods:</strong> Qwen3-0.6B, GRPO, LoRA, PyTorch, Bayesian inference, logistic regression, neural networks, model validation.</p>
+      <!-- Add the project's verified GitHub repository URL here. -->
+    </article>
+  </section>
+  <section class="section" id="publications" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Selected Publications</h2>
+    <p class="section-intro">Selected journal articles and conference proceedings. For a complete publication record, see <a href="https://scholar.google.com/citations?user=SLqknaIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+    <div class="publication-group">
+      <h3>Journal Publications</h3>
+      <ul class="publication-list">
 
     <!-- 2026: CMS HWW -->
     <li>
       <strong>CMS Collaboration</strong>,
-      "<a href="https://doi.org/10.1007/JHEP07(2026)248"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1007/JHEP07(2026)248" target="_blank" rel="noopener noreferrer">
         Search for Higgs boson production at high transverse
         momentum in the WW decay channel in proton-proton
         collisions at √s = 13 TeV</a>,"
@@ -335,8 +213,7 @@ My previous research includes contributions to the first study of boosted Higgs 
       A. Nicholas, E. Pan, B. Parpillon, J. Pearkes,
       R. Silvestre, C. Syal, A. Trivedi, K. Ulmer,
       <strong>J. Yoo</strong>, and E. You,
-      "<a href="https://doi.org/10.1016/j.nima.2026.171897"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1016/j.nima.2026.171897" target="_blank" rel="noopener noreferrer">
         Robustness of the smartpixels classifier for
         different simulated sensor geometries and
         non-ideal detector conditions</a>,"
@@ -354,8 +231,7 @@ My previous research includes contributions to the first study of boosted Higgs 
       P. Maksimovic, C. Mills, M. Neubauer,
       B. Parpillon, G. Pradhan, C. Syal, N. Tran,
       D. Wen, and A. Young,
-      "<a href="https://doi.org/10.1088/2632-2153/ad6a00"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1088/2632-2153/ad6a00" target="_blank" rel="noopener noreferrer">
         Smart pixel sensors: Towards on-sensor filtering
         of pixel clusters with deep learning</a>,"
       <em>Machine Learning: Science and Technology</em>,
@@ -385,8 +261,7 @@ My previous research includes contributions to the first study of boosted Higgs 
   N. Walsh, H. Wang, Y. Wang, C. Yanagisawa,
   A. Yarritu, and <strong>J. Yoo</strong>
   (CAPTAIN Collaboration),
-  "<a href="https://doi.org/10.1103/PhysRevD.107.072009"
-      target="_blank" rel="noopener noreferrer">
+  "<a href="https://doi.org/10.1103/PhysRevD.107.072009" target="_blank" rel="noopener noreferrer">
     Measurement of the neutron cross section on argon
     between 95 and 720 MeV</a>,"
   <em>Physical Review D</em>,
@@ -418,8 +293,7 @@ My previous research includes contributions to the first study of boosted Higgs 
       R. Van de Water, N. Walsh, H. Wang, Y. Wang,
       C. Yanagisawa, A. Yarritu, and
       <strong>J. Yoo</strong>,
-      "<a href="https://doi.org/10.1016/j.nima.2021.165131"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1016/j.nima.2021.165131" target="_blank" rel="noopener noreferrer">
         The mini-CAPTAIN liquid argon time projection
         chamber</a>,"
       <em>Nuclear Instruments and Methods in Physics
@@ -429,17 +303,18 @@ My previous research includes contributions to the first study of boosted Higgs 
 
   </ul>
 
-  <h3>Conference Proceedings</h3>
-
-  <ul class="publication-list">
+  
+    </div>
+    <div class="publication-group">
+      <h3>Conference Proceedings</h3>
+      <ul class="publication-list">
 
     <!-- 2023: ISCAS -->
     <li>
       N. R. Miniskar, P. Vanna-Iampikul, A. Young,
       S. K. Lim, F. Liu, <strong>J. Yoo</strong>,
       C. Mills, N. Tran, F. Fahim, and J. S. Vetter,
-      "<a href="https://ieeexplore.ieee.org/document/10181622"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://ieeexplore.ieee.org/document/10181622" target="_blank" rel="noopener noreferrer">
         A 3D implementation of convolutional neural
         network for fast inference</a>,"
       in <em>2023 IEEE International Symposium on
@@ -453,8 +328,7 @@ My previous research includes contributions to the first study of boosted Higgs 
       B. Parpillon, J. Dickinson, N. Tran,
       <strong>J. Yoo</strong>, C. Mills, M. Swartz,
       P. Maksimovic, C. Schuman, and A. Bean,
-      "<a href="https://doi.org/10.1145/3589737.3605976"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1145/3589737.3605976" target="_blank" rel="noopener noreferrer">
         On-sensor data filtering using neuromorphic
         computing for high energy physics experiments</a>,"
       in <em>Proceedings of the 2023 International
@@ -468,8 +342,7 @@ My previous research includes contributions to the first study of boosted Higgs 
       <strong>J. Yoo</strong>, J.-R. Vlimant,
       M. Pierini, M. Girone, and on behalf of
       the CMS Collaboration,
-      "<a href="https://doi.org/10.1088/1742-6596/2438/1/012100"
-          target="_blank" rel="noopener noreferrer">
+      "<a href="https://doi.org/10.1088/1742-6596/2438/1/012100" target="_blank" rel="noopener noreferrer">
         Machine Learning for Particle Flow
         Reconstruction at CMS</a>,"
       <em>Journal of Physics: Conference Series</em>,
@@ -479,33 +352,36 @@ My previous research includes contributions to the first study of boosted Higgs 
   </ul>
 
 
-      <div class="links">
-        <a href="https://scholar.google.com/citations?user=SLqknaIAAAAJ&hl=en" target="_blank">Google Scholar</a>
-      </div>
-    </div>
       
-
-
-</div>
-
-
-
-  <footer>© 2026 Jieun Yoo</footer>
-
-  <script>
-    function showTab(tabId, event) {
-      // Hide all tab contents
-      document.querySelectorAll(".tab-content").forEach(el =>
-        el.classList.remove("active")
-      );
-      // Remove active class from all tabs
-      document.querySelectorAll(".tab").forEach(el =>
-        el.classList.remove("active")
-      );
-      // Activate selected tab and content
-      document.getElementById(tabId).classList.add("active");
-      event.target.classList.add("active");
-    }
-  </script>
+    </div>
+  </section>
+  <section class="section" id="leadership" aria-labelledby="leadership-heading">
+    <h2 id="leadership-heading">Leadership &amp; Service</h2>
+    <div class="service-group">
+      <h3>Technical Leadership</h3>
+      <ul class="service-list">
+        <li>
+          <h4>Co-Convenor, CMS Machine Learning Knowledge Group</h4>
+          <p class="meta">2024–2025</p>
+          <p>Co-led a collaboration-wide machine learning working group within the CMS Collaboration, coordinating cross-institutional discussions, advising analysts on machine learning methodology and analysis strategy, and establishing and editing the group's newsletter.</p>
+        </li>
+      </ul>
+    </div>
+    <div class="service-group">
+      <h3>Professional &amp; Scientific Service</h3>
+      <ul class="service-list">
+        <li><h4>AP Physics Reader, College Board</h4><p class="meta">Summer 2026</p><p>Evaluated student responses on Advanced Placement (AP) Physics examinations using standardized scoring guidelines to ensure fair and consistent assessment.</p></li>
+        <li><h4>Judge, New York Times Annual STEM Writing Contest</h4><p class="meta">2021–2023</p><p>Reviewed and evaluated student submissions from across the United States, supporting scientific communication and STEM engagement.</p></li>
+        <li><h4>Grand Awards Judge, Regeneron International Science and Engineering Fair (ISEF)</h4><p class="meta">May 2022</p><p>Evaluated student research projects at an international pre-college science and engineering competition.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jieun Yoo</span>
+    <a href="#about">Back to top</a>
+  </div>
+</footer>
 </body>
 </html>
