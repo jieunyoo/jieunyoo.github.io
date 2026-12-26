@@ -129,7 +129,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div>
         <h1 id="name">Jieun Yoo, Ph.D.</h1>
         <p class="subtitle">Experimental Physicist · Applied Machine Learning · Statistical Modeling</p>
-        <p>I am an experimental particle physicist with experience in machine learning, statistical inference, and scientific research. My work spans Higgs boson measurements, neural networks for real-time detector applications, and the evaluation of large language models.</p>
+        <p>
+
+I am an experimental particle physicist with experience in machine learning, statistical inference, and scientific research. My work spans Higgs boson measurements, neural networks for real-time detector applications, and the evaluation of large language models.</p>
         <p>My interests include reliable AI, uncertainty quantification, model validation, and the application of machine learning to complex scientific and technical problems.</p>
         <div class="link-list">
           <a class="profile-link" href="https://scholar.google.com/citations?user=SLqknaIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -148,31 +150,37 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <h2 id="expertise-heading">Technical Expertise</h2>
     <div class="expertise">
 
+
 <article>
   <h3>Machine Learning &amp; AI</h3>
-  <p>Deep learning, LLM fine-tuning, reinforcement learning, 
-  GRPO, LoRA, real-time inference, and ML deployment.</p>
+  <p>Deep learning, LLM fine-tuning, reinforcement learning,
+  GRPO, LoRA, PyTorch, Hugging Face, real-time inference,
+  and ML deployment.</p>
 </article>
 
 <article>
   <h3>AI Agents &amp; LLM Engineering</h3>
-  <p>Agent development, LLM orchestration, function calling, 
-  tool design, prompt engineering, local LLM inference, 
-  and AI reliability.</p>
+  <p>Agent orchestration, multi-agent systems, function calling,
+  tool design, browser automation, prompt engineering,
+  scientific information retrieval, and local LLM inference.</p>
 </article>
 
 <article>
   <h3>Statistics &amp; Model Evaluation</h3>
-  <p>Bayesian inference, uncertainty quantification, statistical modeling, 
-  experimental design, automated benchmarking, error analysis, 
-  and model validation.</p>
+  <p>Bayesian inference, uncertainty quantification, statistical
+  modeling, experimental design, ablation studies, counterfactual
+  evaluation, automated benchmarking, and error analysis.</p>
 </article>
 
 <article>
   <h3>Computing &amp; Infrastructure</h3>
-  <p>Python, C++, SQL, Linux, REST APIs, Git, GPU computing, 
-  containerization, and high-performance computing.</p>
+  <p>Python, C++, SQL, Linux, REST APIs, Git, GPU computing,
+  Ollama, containerization, high-performance computing,
+  and application observability.</p>
 </article>
+
+
+
     </div>
   </section>
   <section class="section" id="research" aria-labelledby="research-heading">
@@ -197,19 +205,77 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
   <section class="section" id="projects" aria-labelledby="projects-heading">
     <h2 id="projects-heading">Selected Technical Projects</h2>
-    <article class="project">
-      <p class="meta">Independent project · December 2026</p>
-      <h3>Uncertainty Quantification in Large Language Models</h3>
-      <p>A controlled experimental study of whether reinforcement learning improves probability estimation and statistical generalization in a small language model. The study compares GRPO reward functions, conventional machine learning benchmarks, and analytical Bayesian probabilities.</p>
-      <p><strong>Key finding:</strong> Fine-tuning improved performance on the original task, but the models failed to reliably adapt to changed statistical assumptions. Conventional classifiers reproduced the analytical posterior more accurately.</p>
-      <p class="methods"><strong>Methods:</strong> Qwen3-0.6B, GRPO, LoRA, PyTorch, Bayesian inference, logistic regression, neural networks, model validation.</p>
-    </article>
+
+
+
 <article class="project">
-  <p class="meta">Independent project · December 2026</p>
+  <p class="meta">Independent project · 2026 </p>
+  <h3>Scientific AI Agents and LLM Reasoning</h3>
+  <p>Developed locally hosted AI agents for scientific literature
+  research, numerical information extraction, and interpretation
+  of scientific measurements. Designed controlled benchmarks
+  and ablation studies to investigate how agent architecture,
+  information retrieval, and context presentation influence
+  scientific reasoning.</p>
+  <p><strong>Key finding:</strong> Improved numerical accuracy
+  from 41.5% to 98.5% across 200 challenging synthetic scientific
+  reasoning tasks through tool-assisted retrieval, without
+  modifying model weights.</p>
+  <p class="methods"><strong>Methods:</strong> Qwen2.5-Coder-7B,
+  Ollama, Smolagents, Selenium, browser automation, scientific
+  reasoning, counterfactual evaluation, ablation studies.</p>
+</article>
+
+<article class="project">
+  <p class="meta">Independent project · 2026</p>
+  <h3>Multi-Agent Architecture and Inference Efficiency</h3>
+  <p>Implemented single-agent and multi-agent workflows to
+  investigate the trade-offs between task delegation, accuracy,
+  inference latency, and computational cost. Instrumented
+  agent execution to analyze model calls, tool usage, token
+  consumption, and execution time.</p>
+  <p><strong>Key finding:</strong> In an initial controlled
+  experiment, multi-agent delegation increased computational
+  overhead without improving accuracy. Execution traces
+  identified LLM inference as the primary bottleneck.</p>
+  <p class="methods"><strong>Methods:</strong> Smolagents,
+  OpenTelemetry, OpenInference, Python, Ollama, multi-agent
+  orchestration, performance profiling.</p>
+</article>
+
+<article class="project">
+  <p class="meta">Independent project · 2026</p>
   <h3>LLM Agent Reliability and Tool Design</h3>
-  <p>Developed a locally hosted AI agent that interprets natural-language business questions, retrieves information from a SQL database, and performs calculations using external tools. Implemented a custom Python agent workflow and an automated evaluation framework to investigate failures in tool selection, arithmetic reasoning, and response generation.</p>
-  <p><strong>Key finding:</strong> Improved answer accuracy from 86% to 99% through specialized tool design, achieving 100% accuracy on 20 previously unseen questions without fine-tuning or paid inference APIs.</p>
-  <p class="methods"><strong>Methods:</strong> Qwen3-4B, Ollama, Python, REST API, SQL, SQLite, LLM orchestration, function calling, prompt engineering, tool design, automated benchmarking, error analysis.</p>
+  <p>Developed a local AI agent that answers natural-language
+  business questions using database and computational tools.
+  Designed an automated evaluation framework to identify
+  failures in information retrieval, arithmetic reasoning,
+  tool selection, and response generation.</p>
+  <p><strong>Key finding:</strong> Improved benchmark accuracy
+  from 86% to 99% through specialized tool design, achieving
+  100% accuracy on a separate 20-question validation set
+  without model retraining.</p>
+  <p class="methods"><strong>Methods:</strong> Qwen3-4B,
+  Ollama, Python, SQLite, SQL, REST APIs, function calling,
+  prompt engineering, automated evaluation.</p>
+</article>
+
+<article class="project">
+  <p class="meta">Independent project · 2026</p>
+  <h3>Uncertainty Quantification in Large Language Models</h3>
+  <p>Investigated whether reinforcement learning improves
+  probability estimation and statistical generalization in
+  small language models. Compared GRPO reward functions,
+  conventional machine learning benchmarks, and analytical
+  Bayesian probabilities.</p>
+  <p><strong>Key finding:</strong> Fine-tuning improved
+  performance on the original task, but the models failed
+  to reliably adapt to changed statistical assumptions.
+  Conventional classifiers reproduced the analytical
+  posterior more accurately.</p>
+  <p class="methods"><strong>Methods:</strong> Qwen3-0.6B,
+  GRPO, LoRA, PyTorch, Bayesian inference, logistic regression,
+  neural networks, model validation.</p>
 </article>
 
 
